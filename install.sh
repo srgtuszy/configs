@@ -39,35 +39,13 @@ install_if_missing() {
 
 echo "Checking dependencies..."
 install_if_missing tmux tmux
+install_if_missing emacs emacs
+install_if_missing zsh zsh
 
-if command -v emacs &>/dev/null; then
-  echo "  OK   emacs"
-else
-  echo "  INSTALL emacs..."
-  case "$(uname -s)" in
-    Linux)
-      if command -v apt-get &>/dev/null; then
-        sudo apt-get install -y emacs
-      elif command -v dnf &>/dev/null; then
-        sudo dnf install -y emacs
-      elif command -v pacman &>/dev/null; then
-        sudo pacman -S --noconfirm emacs
-      elif command -v zypper &>/dev/null; then
-        sudo zypper install -y emacs
-      else
-        echo "  WARN  No known package manager. Install emacs manually." >&2
-      fi
-      ;;
-    Darwin)
-      if ! command -v brew &>/dev/null; then
-        /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-      fi
-      brew install emacs
-      ;;
-    *)
-      echo "  WARN  Unsupported OS. Install emacs manually." >&2
-      ;;
-  esac
+# Set zsh as default shell if not already
+if [ "$SHELL" != "$(command -v zsh)" ]; then
+  echo "  SET   default shell to zsh"
+  chsh -s "$(command -v zsh)"
 fi
 
 echo ""
